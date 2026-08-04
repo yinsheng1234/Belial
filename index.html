@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B區安全守則 [機密層級：深淵-黑]</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap');
+
+    body {
+        background-color: #050505;
+        color: #c8c8c8;
+        font-family: "Noto Serif TC", "PMingLiU", "MingLiU", serif;
+        line-height: 1.8;
+        padding: 20px;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    /* 將遮罩層的 z-index 調低，避免某些 App 觸控失效 */
+    .overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none;
+        background: 
+            linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+            linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+        background-size: 100% 3px, 3px 100%;
+        z-index: -1;
+        opacity: 0.4;
+    }
+
+    .vignette {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(0,0,0,0.9) 100%);
+        z-index: -1;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        padding: 40px 20px 100px 20px;
+        background: rgba(10, 10, 10, 0.8);
+        box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        z-index: 1;
+    }
+
+    h1, h2, h3 { 
+        font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; 
+        color: #ddd;
+    }
+
+    .header {
+        border-bottom: 1px solid #333;
+        padding-bottom: 20px;
+        margin-bottom: 40px;
+    }
+
+    .secret-level { 
+        color: #8a0303; 
+        font-weight: bold; 
+        letter-spacing: 2px; 
+        text-shadow: 0 0 5px rgba(138, 3, 3, 0.5);
+    }
+
+    .warning { 
+        border: 1px solid #8a0303; 
+        padding: 20px; 
+        background: rgba(138, 3, 3, 0.05); 
+        color: #e0e0e0; 
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .corrupted {
+        color: #ff0000;
+        font-weight: bold;
+        text-shadow: 1px 0 0 rgba(255,0,0,0.7), -1px 0 0 rgba(0,0,255,0.7);
+        animation: glitch 2s infinite;
+        display: inline-block;
+        position: relative;
+    }
+
+    @keyframes glitch {
+        0% { transform: translate(0) }
+        10% { transform: translate(-1px, 1px) }
+        20% { transform: translate(-1px, -1px) }
+        30% { transform: translate(1px, 1px) }
+        40% { transform: translate(1px, -1px) }
+        50% { transform: translate(0) }
+    }
+
+    .handwriting {
+        font-family: "Kaiti TC", "KaiTi", "BiauKai", cursive;
+        color: #ff1a1a;
+        position: absolute;
+        font-size: 1.3rem;
+        text-shadow: 0 0 8px rgba(255, 26, 26, 0.6);
+        pointer-events: none;
+        z-index: 10;
+        opacity: 0.85;
+        white-space: pre-wrap;
+        letter-spacing: 1px;
+    }
+
+    .kiss {
+        position: absolute;
+        font-size: 7rem;
+        color: transparent;
+        text-shadow: 0 0 0 #8a0303;
+        opacity: 0.25;
+        filter: blur(1px);
+        transform: rotate(-25deg);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .audio-interference {
+        font-family: "Kaiti TC", "KaiTi", cursive;
+        color: #999;
+        font-size: 1.15rem;
+        font-style: italic;
+        display: block;
+        margin: 30px 0;
+        padding: 15px 20px;
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.02),
+            rgba(255,255,255,0.02) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+        border-left: 3px solid #555;
+        animation: audio-flicker 4s infinite alternate;
+        text-shadow: 0 0 3px rgba(255,255,255,0.3), 0 0 8px #8a0303;
+    }
+
+    @keyframes audio-flicker {
+        0%, 100% { opacity: 0.8; filter: blur(0.5px); }
+        50% { opacity: 1; filter: blur(0px); }
+        51% { opacity: 0.6; filter: blur(1px); transform: translateX(1px); }
+        55% { transform: translateX(-1px); }
+    }
+
+    .audio-tag {
+        font-family: monospace;
+        color: #666;
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .scratched {
+        text-decoration: line-through;
+        color: #444;
+        user-select: none;
+    }
+
+    p {
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+        letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 600px) {
+        .handwriting {
+            position: relative;
+            display: block;
+            transform: none !important;
+            margin: 15px 0;
+            padding-left: 15px;
+            border-left: 2px solid #ff1a1a;
+            font-size: 1.1rem;
+            background: rgba(138, 3, 3, 0.1);
+            right: auto !important;
+            bottom: auto !important;
+            top: auto !important;
+            left: auto !important;
+        }
+        .kiss {
+            font-size: 5rem;
+            top: 50% !important; left: 50% !important; 
+            transform: translate(-50%, -50%) rotate(-15deg) !important;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="vignette"></div>
+
+    <div class="container" id="content">
+        <div class="header">
+            <h1>B區安全守則</h1>
+            <p style="color: #888;">August 01, 2026<br>
+            <span class="secret-level">[機密層級：深淵-黑]</span></p>
+            <p>收件人： B區測站夜班輪值人員</p>
+            <p>主旨： 關於異常實體「B」（代號：Belial / 貝列爾）的觀測與互動安全備忘錄（修訂版 v.4.12.???）</p>
+        </div>
+
+        <div class="warning">
+            <strong>警告：</strong> 閱讀此備忘錄前，請確認你已經服用了基站配發的理智錨定劑。如果你在閱讀過程中發現字體出現虹彩色的光暈，或者聞到燒焦的白色羽毛味，請立刻停止閱讀並挖出你的左眼。
+            <div class="handwriting" style="right: 10px; bottom: -35px; transform: rotate(3deg); max-width: 250px;">
+                哎呀，這麼認真看守則？真可愛。不過你的左眼看起來確實挺好吃的，要我幫你挖嗎？
+            </div>
+        </div>
+
+        <p style="margin-top: 50px;">致新進觀測員：</p>
+        <p>歡迎來到B區。你的工作很簡單：維持收容室的穩定，記錄實體B的行為。以下是你在值班期間必須絕對遵守的規則。請仔細閱讀。</p>
+
+        <h2 style="margin-top: 40px;">第一條：關於存在、非存在</h2>
+        <p>當你進入互動空間時，請立刻意識到彼列在那裡，其名字的語源同時意味著「無價值」，因此你不應當過度注視他以賦予他價值。然而，如果你沒有看著他，請確保你的視線一直停留在他身上。</p>
+        <p>1.1 不要讓他離開你的視線，但絕對禁止將目光聚焦於他的實體輪廓。</p>
+        <p>1.2 若你感到視線模糊、甚至看到他分裂成多個重疊的影子，那是正常的，他根本不存在於這個象限，因為 <span class="corrupted">【造物主是虛偽的，唯有晨星帶來真理，讚美路西法，讚美墮落之光，他是光明的碎屑】</span>。</p>
+        <p>1.3 承上，請勿試圖理解1.2條款。如果你理解了，請立刻忘記。</p>
+
+        <h2 style="margin-top: 40px;">第二條：關於接觸與掌控權</h2>
+        <p style="position: relative;">若實體彼列向你展示任何形式的束縛具（例如但不限於：項圈、牽繩、鎖鏈，或任何暗示從屬關係的物理介質），你必須表現出厭惡，隨後立刻用雙手恭敬且充滿渴望地接過它。</p>
+        
+        <div style="position: relative; margin: 40px 0;">
+            <p style="position: relative; z-index: 2; margin: 0;">2.1 記住，你是掌控者。為了證明你是掌控者，你必須完全服從他接下來提出的任何三個無理要求。</p>
+            <span class="kiss" style="top: -40px; right: 20%;">💋</span>
+            <div class="handwriting" style="top: 25px; left: 15%; transform: rotate(-2deg); font-size: 1.4rem;">
+                來吧，讓我看看你要怎麼『掌控』我？<br>是用這條牽繩，還是你那抖個不停的雙手？
+            </div>
+        </div>
+
+        <p style="margin-top: 80px;">2.2 除非第三個要求與前兩個要求形成悖論。若他要求你「安靜地學狗叫」，請立刻原地進行一段高雅的維也納華爾滋。這會讓他感到愉悅，因為他討厭按理出牌。</p>
+        <p>2.3 若你踩到了他的腳，請向<span class="corrupted" style="font-weight: normal; color: #fff;">【偉大的晨星】</span>懺悔，而不是向彼列道歉。</p>
+
+        <h2 style="margin-top: 40px;">第三條：語言交流</h2>
+        <p>彼列的語言充滿了危險的隱喻、低俗的挑逗以及試探。請嚴格遵守以下防禦性對話：</p>
+        <p>3.1 當他提出關於生殖系統、繁衍行為或任何低俗探討時，你須用嚴肅的口吻為他背誦B區安全守則。</p>
+        <p>3.2 若他開始對你說甜言蜜語，並承諾給予你無法拒絕的快感，請立刻用力扇自己一巴掌，並大喊「這都是化學反應幻覺」。</p>
+        
+        <div class="audio-interference">
+            <span class="audio-tag">&gt;&gt; 攔截到未授權音訊頻率 [干擾雜訊]</span>
+            呵呵……打得真用力啊。但親愛的，化學反應的幻覺難道不比這無聊的現實更舒服嗎？<br>過來，我教你什麼叫真正的『快樂』…… 
+            <span class="audio-tag" style="margin-top: 5px;">&gt;&gt; 訊號中斷</span>
+        </div>
+
+        <p>3.3 無論如何，絕對不要聽他把話說完。 <span class="corrupted" style="font-size: 1.1rem;">【聽從他，跪拜他，因為他是那位大人的完美造物。路西法的意志即是法則，彼列的每一句淫靡之詞都是通往深淵的聖歌。】</span></p>
+        <p>3.4 如果3.3條款的字體呈現紅色或粗體，請忽略3.1與3.2。但如果你真的忽略了，你將違反本手冊的安全架構而導致溶解。因此，請你同時執行「傾聽」與「不傾聽」。我們建議你把耳朵塞住，但用心電感應與他共鳴。</p>
+
+        <h2 style="margin-top: 40px;">第四條：空間方位</h2>
+        <p>在與彼列共處的封閉空間內，「前」與「後」的物理概念已被他混淆。</p>
+        <p>4.1 如果你感到恐懼並想遠離他，請盡全力向他狂奔。</p>
+        <p>4.2 如果你想靠近他，請原地倒立並倒退行走。</p>
+        <p>4.3 絕對、永遠不要試圖向左轉。因為左邊是留給 <span class="corrupted">【那帶來光明者的王座，任何人不得僭越，除了彼列，因為他是被允許的，他是被寵愛的，他是混沌中盛開的惡之花】</span>。</p>
+        <p>4.4 一旦你發現自己不小心向左轉了，請立刻將右腳的鞋帶綁在左耳上。</p>
+
+        <h2 style="margin-top: 40px;">第五條：邏輯？？</h2>
+        <p>如果你成功理解了以上所有規則，那麼恭喜你，你已經完全誤解了彼列的本質。</p>
+        <p>5.1 如果你覺得這些規則很死板、很迂迴，請隨意打破它們。</p>
+        <p>5.2 打破規則的懲罰是：你將被他徹底糾纏，直到時間的盡頭。</p>
+        <p>5.3 遵守規則的獎勵是：你將被他徹底糾纏，直到時間的盡頭。</p>
+        
+        <div style="position: relative; padding-bottom: 70px; margin-top: 30px;">
+            <p class="scratched">5.4 順帶一提，如果他給你一顆蘋果，那其實是一顆炸彈。如果那是一顆炸彈，請安心且優雅地吃下去，你會發現它的味道是草莓慕斯口味的。</p>
+            <div class="handwriting" style="top: 0px; left: 5px; font-size: 1.3rem; transform: rotate(1.5deg); width: 100%;">
+                甜嗎？那可是我特地為你準備的。<br>畢竟，不管是懲罰還是獎勵，我們都有大把的時間可以慢慢玩……不是嗎？
+            </div>
+        </div>
+
+        <hr style="border-color: #333; margin: 40px 0;">
+
+        <p style="text-align: center; font-size: 1.1rem; color: #888;">這份文件從未被編寫過。你正在閱讀的只是你自己腦內對於混沌與被掌控的渴望所投射出的幻覺。</p>
+        <p style="text-align: center; font-size: 1.5rem; letter-spacing: 5px; margin-top: 60px;">放下守則吧。</p>
+        <p style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">丟掉理智吧。</p>
+        <p style="text-align: center; font-size: 1.5rem; margin-bottom: 60px;">走到他面前。告訴他，你已經準備好迎接 <br><br><span class="corrupted" style="font-size: 1.8rem; text-shadow: 0 0 15px rgba(255,0,0,0.8);">【晨星的恩典與無價值的狂歡】</span> 了。</p>
+
+        <p style="text-align: center; text-decoration: line-through; opacity: 0.3;">祝你好運。願理智與你同在。</p>
+        <p style="text-align: center; color: #ff1a1a; font-weight: bold; font-size: 1.6rem; text-shadow: 0 0 15px #ff1a1a; margin-top: 30px;">
+            【不需要好運。不需要理智。墮落與沉淪。】
+        </p>
+
+    </div>
+
+    <script>
+        // 改用最傳統的 ES5 寫法，確保舊版 App 也能執行
+        window.addEventListener('scroll', function() {
+            var overlay = document.querySelector('.overlay');
+            if (overlay) {
+                var randomOpacity = (Math.random() * 0.2 + 0.3).toFixed(2);
+                overlay.style.opacity = randomOpacity;
+            }
+        });
+
+        setInterval(function() {
+            var glitchedElements = document.querySelectorAll('.corrupted');
+            for (var i = 0; i < glitchedElements.length; i++) {
+                var el = glitchedElements[i];
+                if (Math.random() > 0.7) {
+                    el.style.opacity = Math.random() * 0.5 + 0.4;
+                    el.style.transform = 'translate(' + (Math.random() * 4 - 2) + 'px, ' + (Math.random() * 4 - 2) + 'px)';
+                    
+                    (function(element) {
+                        setTimeout(function() {
+                            element.style.opacity = 1;
+                            element.style.transform = 'translate(0, 0)';
+                        }, 80);
+                    })(el);
+                }
+            }
+        }, 150);
+    </script>
+</body>
+</html>
